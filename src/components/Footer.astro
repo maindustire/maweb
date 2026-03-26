@@ -1,0 +1,175 @@
+---
+const currentYear = new Date().getFullYear();
+
+const footerLinks = {
+  services: [
+    { label: 'Rohrleitungsbau', href: '/leistungen/' },
+    { label: 'Anlagenbau', href: '/leistungen/' },
+    { label: 'Behälterbau', href: '/leistungen/' },
+    { label: 'Tankbau', href: '/leistungen/' },
+    { label: 'Kesselbau', href: '/leistungen/' },
+    { label: 'Schweißtechnik', href: '/leistungen/' },
+  ],
+  company: [
+    { label: 'Über Uns', href: '/ueber-uns/' },
+    { label: 'Kontakt', href: '/kontakt/' },
+    { label: 'Karriere', href: '/karriere/' },
+  ],
+  legal: [
+    { label: 'Impressum', href: '/impressum/' },
+    { label: 'Datenschutz', href: '/datenschutz/' },
+  ],
+};
+
+const contactInfo = {
+  name: 'Mahir Aktas',
+  company: 'MA Industrieservice',
+  address: 'Langenbach 11',
+  city: '44866 Bochum',
+  phone: '02327 68 978 21',
+  mobile: '0171 7931981',
+  email: 'ma-industrieservice@outlook.com',
+  vatId: 'DE361777996',
+};
+---
+
+<footer class="bg-white pt-16 pb-8 border-t border-gray-200" role="contentinfo">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Main Footer Content -->
+    <div class="grid gap-12 lg:grid-cols-4">
+      
+      <!-- Brand Column -->
+      <div class="lg:col-span-1">
+        <a href="/" class="flex items-center" aria-label="MA Industrieservice - Zur Startseite">
+          <img 
+            src="/logo.jpg" 
+            alt="MA Industrieservice" 
+            class="h-12 w-auto object-contain"
+            width="120"
+            height="48"
+          />
+        </a>
+        
+        <p class="mt-4 text-sm leading-relaxed text-gray-600">
+          Ihr zuverlässiger Industriepartner aus dem Ruhrgebiet. Fullservice-Unternehmen für die Umsetzung industrieller Projekte – regional, national & international.
+        </p>
+        
+        <!-- USt-ID -->
+        <p class="mt-4 text-xs text-gray-500">
+          USt-ID: {contactInfo.vatId}
+        </p>
+      </div>
+
+      <!-- Services Column -->
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-primary">Leistungen</h3>
+        <ul class="mt-4 space-y-3" role="list">
+          {footerLinks.services.map((link) => (
+            <li>
+              <a 
+                href={link.href}
+                class="text-sm text-gray-600 transition-colors hover:text-accent"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Company Column -->
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-primary">Unternehmen</h3>
+        <ul class="mt-4 space-y-3" role="list">
+          {footerLinks.company.map((link) => (
+            <li>
+              <a 
+                href={link.href}
+                class="text-sm text-gray-600 transition-colors hover:text-accent"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        
+        <h3 class="mt-8 text-sm font-semibold uppercase tracking-wider text-primary">Rechtliches</h3>
+        <ul class="mt-4 space-y-3" role="list">
+          {footerLinks.legal.map((link) => (
+            <li>
+              <a 
+                href={link.href}
+                class="text-sm text-gray-600 transition-colors hover:text-accent"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-primary">Kontakt</h3>
+        <address class="mt-4 not-italic">
+          <p class="text-sm text-gray-600">
+            <strong class="block text-primary">{contactInfo.name}</strong>
+            {contactInfo.company}<br />
+            {contactInfo.address}<br />
+            {contactInfo.city}
+          </p>
+          
+          <ul class="mt-4 space-y-2" role="list">
+            <li>
+              <a 
+                href={`tel:+49${contactInfo.phone.replace(/\D/g, '').substring(1)}`}
+                class="flex items-center gap-2 text-sm text-gray-600 transition-colors hover:text-accent"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                </svg>
+                <span>{contactInfo.phone}</span>
+              </a>
+            </li>
+            <li>
+              <a 
+                href={`tel:+49${contactInfo.mobile.replace(/\D/g, '').substring(1)}`}
+                class="flex items-center gap-2 text-sm text-gray-600 transition-colors hover:text-accent"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path d="M7 2a2 2 0 00-2 2v12a2 2 0 002 2h6a2 2 0 002-2V4a2 2 0 00-2-2H7zm3 14a1 1 0 100-2 1 1 0 000 2z" />
+                </svg>
+                <span>{contactInfo.mobile}</span>
+              </a>
+            </li>
+            <li>
+              <a 
+                href={`mailto:${contactInfo.email}`}
+                class="flex items-center gap-2 text-sm text-gray-600 transition-colors hover:text-accent"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                  <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                </svg>
+                <span>{contactInfo.email}</span>
+              </a>
+            </li>
+          </ul>
+        </address>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="mt-12 border-t border-gray-200 pt-8">
+      <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <p class="text-xs text-gray-500">
+          © {currentYear} MA Industrieservice. Alle Rechte vorbehalten.
+        </p>
+        
+        <p class="text-xs text-gray-600">
+          Made with <span class="text-accent" aria-label="Liebe">♥</span> im Ruhrgebiet
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

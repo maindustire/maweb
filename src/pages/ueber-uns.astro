@@ -1,0 +1,305 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import '../styles/global.css';
+
+const pageTitle = 'Über Uns | MA Industrieservice - Ihr Partner aus dem Ruhrgebiet';
+const pageDescription = 'Lernen Sie MA Industrieservice kennen. Mahir Aktas und sein Team stehen für Zuverlässigkeit, Qualität und passgenaue Personallösungen in der Industrie.';
+
+const values = [
+  {
+    title: 'Zuverlässigkeit',
+    description: 'Wir halten, was wir versprechen. Pünktlichkeit, Termintreue und Qualität sind für uns selbstverständlich.',
+    icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
+  },
+  {
+    title: 'Flexibilität',
+    description: 'Ob kurzfristiger Bedarf oder langfristige Projekte – wir passen uns Ihren Anforderungen an.',
+    icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15',
+  },
+  {
+    title: 'Qualität',
+    description: 'Sorgfältige Auswahl und kontinuierliche Weiterbildung unserer Mitarbeiter garantieren höchste Standards.',
+    icon: 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z',
+  },
+  {
+    title: 'Partnerschaft',
+    description: 'Wir sind nicht nur Dienstleister, sondern verstehen uns als verlängerter Arm Ihres Teams.',
+    icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z',
+  },
+];
+
+const stats = [
+  { value: '10+', label: 'Jahre Erfahrung' },
+  { value: '100%', label: 'Zuverlässigkeit' },
+  { value: '24/7', label: 'Erreichbarkeit' },
+  { value: '∞', label: 'Flexibilität' },
+];
+
+const industries = [
+  'Chemische Industrie',
+  'Stahl- und Hüttenindustrie',
+  'Energiewirtschaft',
+  'Papier- und Zellstoff',
+  'Lebensmittelindustrie',
+  'Wasser- und Abwasser',
+  'Zementindustrie',
+  'Automobilindustrie',
+];
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <Header />
+  
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="relative bg-primary py-20 lg:py-28" aria-labelledby="about-hero-title">
+      <div class="absolute inset-0 opacity-10" aria-hidden="true">
+        <div class="absolute right-0 top-0 h-96 w-96 rounded-full bg-accent blur-3xl"></div>
+      </div>
+      
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div class="max-w-3xl">
+            <nav aria-label="Breadcrumb">
+              <ol class="mb-4 flex items-center gap-2 text-sm text-gray-400">
+                <li><a href="/" class="hover:text-accent">Startseite</a></li>
+                <li aria-hidden="true">/</li>
+                <li class="text-accent" aria-current="page">Über Uns</li>
+              </ol>
+            </nav>
+            
+            <h1 id="about-hero-title" class="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              MA Industrieservice
+            </h1>
+            <p class="mt-4 text-xl text-accent">
+              Ihr zuverlässiger Partner für Personaldienstleistungen
+            </p>
+            <p class="mt-6 text-lg text-gray-300">
+              Als Einzelunternehmen aus dem Herzen des Ruhrgebiets stehen wir für Qualität, 
+              Zuverlässigkeit und passgenaue Personallösungen in der Industrie. 
+              Gegründet und geleitet von Mahir Aktas, haben wir uns auf die Vermittlung 
+              qualifizierter Fachkräfte für anspruchsvolle Industrieprojekte spezialisiert.
+            </p>
+            
+            <!-- Owner Info Box -->
+            <div class="mt-8 inline-flex items-center gap-4 rounded-xl bg-white/10 px-6 py-4">
+              <div>
+                <p class="text-lg font-bold text-white">Mahir Aktas</p>
+                <p class="text-sm text-gray-300">Inhaber & Geschäftsführer</p>
+              </div>
+              <div class="h-10 w-px bg-white/20"></div>
+              <div class="flex items-center gap-2 text-sm text-gray-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-accent" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                </svg>
+                <span>Bochum, Deutschland</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="border-y border-gray-200 bg-gray-50 py-16" aria-labelledby="stats-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 id="stats-title" class="sr-only">Unsere Kennzahlen</h2>
+        
+        <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
+          {stats.map((stat) => (
+            <div class="text-center">
+              <div class="text-4xl font-bold text-accent sm:text-5xl">{stat.value}</div>
+              <div class="mt-2 text-sm font-medium text-gray-600 uppercase tracking-wider">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="py-24" aria-labelledby="philosophy-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-16 lg:grid-cols-2 lg:items-center">
+          <!-- Image -->
+          <div class="relative order-2 lg:order-1">
+            <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-gray-200 shadow-lg">
+              <img 
+                src="/unserephilosophie.jpg"
+                alt="Teamarbeit bei MA Industrieservice"
+                class="h-full w-full object-cover"
+                width="600"
+                height="450"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+            </div>
+          </div>
+          
+          <!-- Content -->
+          <div class="order-1 lg:order-2">
+            <span class="text-sm font-semibold uppercase tracking-wider text-accent">Unsere Philosophie</span>
+            <h2 id="philosophy-title" class="mt-2 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+              Menschen verbinden, Projekte ermöglichen
+            </h2>
+            <div class="mt-6 space-y-4 text-gray-600">
+              <p>
+                MA Industrieservice wurde mit einer klaren Vision gegründet: die Brücke zwischen qualifizierten 
+                Fachkräften und Industrieunternehmen zu schlagen. Wir glauben daran, dass der Erfolg eines 
+                Projekts maßgeblich von den Menschen abhängt, die es umsetzen.
+              </p>
+              <p>
+                Als Einzelunternehmen bieten wir Ihnen den Vorteil kurzer Entscheidungswege und persönlicher 
+                Betreuung. Sie sprechen direkt mit dem Geschäftsführer – keine Callcenter, keine Umwege. 
+                Das ermöglicht uns, schnell und flexibel auf Ihre Bedürfnisse zu reagieren.
+              </p>
+              <p>
+                Unser Standort im Ruhrgebiet, dem traditionellen Herz der deutschen Industrie, prägt unser 
+                Verständnis von Qualität und Zuverlässigkeit. Wir kennen die Anforderungen der Industrie 
+                aus erster Hand und wissen, worauf es ankommt.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="bg-gray-50 py-24" aria-labelledby="values-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="text-sm font-semibold uppercase tracking-wider text-accent">Was uns ausmacht</span>
+          <h2 id="values-title" class="mt-2 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+            Unsere Werte
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
+            Diese vier Prinzipien leiten unser tägliches Handeln und prägen unsere Unternehmenskultur.
+          </p>
+        </div>
+        
+        <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {values.map((value) => (
+            <div class="rounded-2xl bg-white p-8 shadow-sm transition-shadow hover:shadow-lg">
+              <div class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={value.icon} />
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-primary">{value.title}</h3>
+              <p class="mt-3 text-gray-600">{value.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section class="py-24" aria-labelledby="industries-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div>
+            <span class="text-sm font-semibold uppercase tracking-wider text-accent">Branchen</span>
+            <h2 id="industries-title" class="mt-2 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+              Branchen, die wir bedienen
+            </h2>
+            <p class="mt-4 text-lg text-gray-600">
+              Unser Fachpersonal ist in diversen Industriezweigen erfahren. Wir verstehen die 
+              spezifischen Anforderungen und Sicherheitsstandards Ihrer Branche.
+            </p>
+            
+            <div class="mt-8">
+              <a 
+                href="/leistungen/"
+                class="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-primary/90"
+              >
+                <span>Unsere Leistungen entdecken</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-2 gap-4">
+            {industries.map((industry) => (
+              <div class="flex items-center gap-3 rounded-lg bg-gray-50 p-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0 text-accent" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-gray-700">{industry}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Region Section -->
+    <section class="bg-primary py-24" aria-labelledby="region-title">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <span class="text-sm font-semibold uppercase tracking-wider text-accent">Unsere Region</span>
+        <h2 id="region-title" class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Wurzeln im Ruhrgebiet – tätig in ganz Europa
+        </h2>
+        <p class="mt-6 text-lg text-gray-300">
+          Unser Hauptsitz in Bochum ist strategisch optimal positioniert im Herzen eines der größten 
+          industriellen Ballungsräume Europas. Von hier aus erreichen wir schnell unsere Kunden – 
+          ob in der Region, bundesweit oder international.
+        </p>
+        <p class="mt-4 text-lg text-gray-300">
+          Das Ruhrgebiet steht für industrielle Tradition, Innovation und zuverlässige Arbeitsmoral. 
+          Diese Werte prägen unser Unternehmen und unser Engagement für Ihre Projekte.
+        </p>
+        
+        <div class="mt-8 inline-flex items-center gap-4 rounded-xl bg-white/10 px-6 py-4">
+          <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-accent" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <div class="text-left">
+            <p class="font-semibold text-white">Langenbach 11</p>
+            <p class="text-gray-400">44866 Bochum</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24" aria-labelledby="about-cta-title">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <h2 id="about-cta-title" class="text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+          Lernen Sie uns persönlich kennen
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
+          Wir freuen uns darauf, Sie und Ihr Projekt kennenzulernen. Kontaktieren Sie uns für ein 
+          unverbindliches Gespräch – wir zeigen Ihnen, wie wir Ihr Team verstärken können.
+        </p>
+        
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a 
+            href="/kontakt/"
+            class="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-8 py-4 text-base font-semibold text-primary transition-all hover:bg-accent/90 hover:shadow-lg"
+          >
+            <span>Termin vereinbaren</span>
+          </a>
+          
+          <a 
+            href="tel:+4923276897821"
+            class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-primary px-8 py-4 text-base font-semibold text-primary transition-all hover:bg-primary hover:text-white"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+            </svg>
+            <span>Direkt anrufen</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+  <CookieBanner />
+</Layout>

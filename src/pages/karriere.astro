@@ -1,0 +1,296 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import '../styles/global.css';
+
+const pageTitle = 'Karriere | MA Industrieservice - Werden Sie Teil unseres Teams';
+const pageDescription = 'Wir suchen Schweißer, Vorrichter & Fachkräfte für Industrieprojekte. Faire Bezahlung, beste Aufstiegschancen, persönliche Betreuung. Bewerben Sie sich jetzt!';
+
+const positions = [
+  {
+    title: 'Schweißer (alle Fachrichtungen)',
+    description: 'Wir suchen erfahrene Schweißer für nationale und internationale Projekte. Zertifizierungen nach WIG, MAG, MIG und E-Hand sind erwünscht.',
+    tags: ['WIG', 'MAG', 'MIG', 'E-Hand'],
+    icon: 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+  },
+  {
+    title: 'Schweißfachmann / Schweißtechniker',
+    description: 'Leitende Funktion mit verantwortungsvollen Aufgaben. Überwachung der Schweißqualität, Anleitung des Teams, Prüfung nach Normen.',
+    tags: ['Führung', 'Qualitätskontrolle', 'Schweißprüfung'],
+    icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+  },
+  {
+    title: 'Vorrichter nach ISO',
+    description: 'Sachkundige Fachkräfte für die Verrichtung und Prüfung von Bauteilen nach ISO-Standards. Erfahrung mit Mess- und Prüftechnik erforderlich.',
+    tags: ['ISO-Normen', 'Verrichtung', 'Messtechnik'],
+    icon: 'M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z',
+  },
+  {
+    title: 'Rohrleitungsbauer',
+    description: 'Fachkundige Monteure für den Bau und die Montage von industriellen Rohrleitungssystemen. Erfahrung mit verschiedenen Werkstoffen und Verbindungstechniken.',
+    tags: ['Montage', 'Industrierohre', 'Isometrie'],
+    icon: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z',
+  },
+  {
+    title: 'Anlagenbauer / Industriemonteur',
+    description: 'Erfahrene Monteure für die Errichtung und Inbetriebnahme komplexer Industrieanlagen. Lese- und Umsetzung von Isometrien und Montageplänen.',
+    tags: ['Anlagenbau', 'Montage', 'Inbetriebnahme'],
+    icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
+  },
+  {
+    title: 'Behälter- & Tankbauer',
+    description: 'Qualifizierte Fachkräfte für den Bau von Druckbehältern, Silos und Lagertanks. Erfahrung mit Schweißnahtvorbereitung und -ausführung nach AD2000.',
+    tags: ['Behälterbau', 'AD2000', 'Schweißen'],
+    icon: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4',
+  },
+  {
+    title: 'Richtmeister',
+    description: 'Verantwortung für die fachgerechte Ausrichtung und Positionierung von Maschinen, Anlagen und Stahlkonstruktionen. Erfahrung mit Messtechnik und Laser-Richtgeräten.',
+    tags: ['Messtechnik', 'Laser-Richtung', 'Qualitätskontrolle'],
+    icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
+  },
+  {
+    title: 'Obermonteure',
+    description: 'Leitende Montagekräfte mit Erfahrung in der Koordination von Montageteams. Kooperation mit Projektleitern und Qualitätssicherung vor Ort.',
+    tags: ['Teamleitung', 'Koordination', 'Montage'],
+    icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z',
+  },
+  {
+    title: 'Ausmesser',
+    description: 'Fachkräfte für das präzise Vermessen und Anfertigen von technischen Skizzen und Isometrien. Grundlage für die Vorfertigung und Montage.',
+    tags: ['Vermessung', 'Isometrien', ' technische Zeichnungen'],
+    icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
+  },
+  {
+    title: 'Schlosser',
+    description: 'Vielseitige Fachkräfte für Metallbauarbeiten, Montage und Instandsetzung. Erfahrung mit Schneid-, Biege- und Schweißarbeiten.',
+    tags: ['Metallbau', 'Instandsetzung', 'Fertigung'],
+    icon: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z',
+  },
+  {
+    title: 'Monteure',
+    description: 'Zuverlässige Fachkräfte für die Montage von Maschinen, Anlagen und Stahlkonstruktionen. Grundkenntnisse im Anlagenbau erforderlich.',
+    tags: ['Montage', 'Anlagenbau', 'Teamarbeit'],
+    icon: 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z',
+  },
+  {
+    title: 'Anschläger / Einweiser',
+    description: 'Sachkundige Kräfte für das sichere Anschlagen und Bewegen von Lasten. Kenntnisse der Unfallverhütungsvorschriften und Signalgebung.',
+    tags: ['Kranführung', 'Lastaufnahme', 'Sicherheit'],
+    icon: 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10',
+  },
+  {
+    title: 'Monteurhelfer',
+    description: 'Unterstützung des Montageteams bei der Materialbereitstellung, Werkzeugpflege und Basisarbeiten. Einstiegschance mit Aufstiegsmöglichkeiten.',
+    tags: ['Einstieg', 'Unterstützung', 'Aufstieg'],
+    icon: 'M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z',
+  },
+  {
+    title: 'LKW-Fahrer',
+    description: 'Zuverlässige Fahrer für den Transport von Material, Werkzeug und Personal zu Baustellen. Gültiger Führerschein Klasse C/CE erforderlich.',
+    tags: ['Führerschein CE', 'Transport', 'Logistik'],
+    icon: 'M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4',
+  },
+  {
+    title: 'Staplerfahrer',
+    description: 'Erfahrene Staplerfahrer für den Materialumschlag auf Baustellen und im Lager. Gültiger Staplerschein und Erfahrung mit schweren Lasten.',
+    tags: ['Staplerschein', 'Logistik', 'Materialumschlag'],
+    icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15',
+  },
+];
+
+const benefits = [
+  {
+    title: 'Faire Bezahlung',
+    description: 'Leistungsgerechte Vergütung nach Tarif oder darüber, pünktliche Zahlung',
+    icon: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+  },
+  {
+    title: 'Karrierechancen',
+    description: 'Weiterbildungsmöglichkeiten und echte Aufstiegschancen innerhalb des Unternehmens',
+    icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6',
+  },
+  {
+    title: 'Permanente Projekte',
+    description: 'Langfristige Einsatzmöglichkeiten ohne ständigen Wechsel des Arbeitsortes',
+    icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+  },
+  {
+    title: 'Persönliche Betreuung',
+    description: 'Direkter Draht zum Geschäftsführer – keine Callcenter, kurze Entscheidungswege',
+    icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z',
+  },
+  {
+    title: 'Regionale Projekte',
+    description: 'Schwerpunkt im Ruhrgebiet und Umgebung – keine übermäßige Reisebereitschaft nötig',
+    icon: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z',
+  },
+  {
+    title: 'Sichere Arbeitsplätze',
+    description: 'Seriöser Arbeitgeber mit langfristiger Perspektive und stabilen Kundenbeziehungen',
+    icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+  },
+];
+
+const contactEmail = 'ma-industrieservice@outlook.com';
+const phoneNumber = '02327 68 978 21';
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <Header />
+  
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="relative bg-primary py-20 lg:py-28" aria-labelledby="career-hero-title">
+      <div class="absolute inset-0 opacity-10" aria-hidden="true">
+        <div class="absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-accent blur-3xl"></div>
+      </div>
+      
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <nav aria-label="Breadcrumb">
+            <ol class="mb-4 flex items-center justify-center gap-2 text-sm text-gray-400">
+              <li><a href="/" class="hover:text-accent">Startseite</a></li>
+              <li aria-hidden="true">/</li>
+              <li class="text-accent" aria-current="page">Karriere</li>
+            </ol>
+          </nav>
+          
+          <h1 id="career-hero-title" class="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Wir suchen <span class="text-accent">Sie!</span>
+          </h1>
+          <p class="mx-auto mt-6 max-w-3xl text-xl text-gray-300">
+            Sie haben berufliche Ziele und Visionen? Dann sollten wir uns kennenlernen! 
+            MA Industrieservice möchte weiter wachsen und ist ständig auf der Suche nach 
+            motivierten Fachkräften.
+          </p>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-400">
+            Für unsere nationalen und internationalen Projekte suchen wir aktuell 
+            qualifizierte Mitarbeiter – insbesondere im Schweiß- und Anlagenbau.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Positions Section -->
+    <section class="py-24" aria-labelledby="positions-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="text-sm font-semibold uppercase tracking-wider text-accent">Offene Stellen</span>
+          <h2 id="positions-title" class="mt-2 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+            Gesuchte Positionen
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
+            Werden Sie ein wichtiger Teil unseres Unternehmens. Wir bieten Ihnen neben 
+            einer fairen Bezahlung beste Karriereaufstiegschancen.
+          </p>
+        </div>
+        
+        <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {positions.map((position) => (
+            <article class="group rounded-2xl bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg">
+              <div class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={position.icon} />
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold text-primary">{position.title}</h3>
+              <p class="mt-3 text-gray-600">{position.description}</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                {position.tags.map((tag) => (
+                  <span class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="bg-gray-50 py-24" aria-labelledby="benefits-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="text-sm font-semibold uppercase tracking-wider text-accent">Warum wir?</span>
+          <h2 id="benefits-title" class="mt-2 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+            Das erwartet Sie bei uns
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
+            Nutzen Sie Ihr Potential und unterstützen Sie uns, unser modernes Unternehmen erfolgreich mitzugestalten.
+          </p>
+        </div>
+        
+        <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {benefits.map((benefit) => (
+            <div class="flex gap-4">
+              <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={benefit.icon} />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-primary">{benefit.title}</h3>
+                <p class="mt-1 text-gray-600">{benefit.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="relative overflow-hidden bg-primary py-24" aria-labelledby="career-cta-title">
+      <div class="absolute inset-0 opacity-10" aria-hidden="true">
+        <div class="absolute -right-20 -top-20 h-96 w-96 rounded-full bg-accent blur-3xl"></div>
+        <div class="absolute -bottom-20 -left-20 h-96 w-96 rounded-full bg-accent blur-3xl"></div>
+      </div>
+      
+      <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <h2 id="career-cta-title" class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Bereit durchzustarten?
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-300">
+          Sollten wir Ihr Interesse geweckt haben, freuen wir uns auf Ihre Bewerbung. 
+          Senden Sie uns Ihre Unterlagen per E-Mail oder rufen Sie uns direkt an – 
+          wir melden uns schnellstmöglich bei Ihnen.
+        </p>
+        
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a 
+            href={`mailto:${contactEmail}?subject=Bewerbung - MA Industrieservice`}
+            class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-8 py-4 text-base font-semibold text-primary transition-all hover:bg-accent/90 hover:shadow-lg sm:w-auto"
+            aria-label="Jetzt per E-Mail bewerben"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+              <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+            </svg>
+            <span>Jetzt per E-Mail bewerben</span>
+          </a>
+          
+          <a 
+            href={`tel:+49${phoneNumber.replace(/\D/g, '').substring(1)}`}
+            class="inline-flex w-full items-center justify-center gap-2 rounded-lg border-2 border-white/20 px-8 py-4 text-base font-semibold text-white transition-all hover:border-white hover:bg-white/5 sm:w-auto"
+            aria-label="Oder rufen Sie uns direkt an"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+            </svg>
+            <span>{phoneNumber}</span>
+          </a>
+        </div>
+        
+        <p class="mt-6 text-sm text-gray-400">
+          Bewerbung bitte an: <a href={`mailto:${contactEmail}`} class="text-accent hover:underline">{contactEmail}</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+  <CookieBanner />
+</Layout>

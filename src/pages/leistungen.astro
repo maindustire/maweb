@@ -1,0 +1,298 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import '../styles/global.css';
+
+const pageTitle = 'Leistungen | MA Industrieservice - Personaldienstleistungen';
+const pageDescription = 'Unsere Kernkompetenzen: Rohrleitungsbau, Anlagenbau, Behälterbau, Tankbau, Kesselbau und Schweißtechnik. Qualifiziertes Fachpersonal für Ihre Industrieprojekte.';
+
+const services = [
+  {
+    id: 'rohrleitungsbau',
+    title: 'Rohrleitungsbau',
+    subtitle: 'Präzise verlegt, sicher verbunden',
+    description: 'Der Rohrleitungsbau bildet eines unserer Kerngeschäftsfelder. Wir stellen Ihnen erfahrene Fachkräfte für alle Phasen der Rohrleitungsmontage zur Verfügung – von der Vorfertigung bis zur Endmontage vor Ort.',
+    features: [
+      'Isometrisches Ablesen und Umsetzen',
+      'Rohrleitungsmontage nach Rohrklassen',
+      'Vor- und Endortmontage',
+      'Druck- und Dichtheitsprüfungen',
+      'Spülung und Inbetriebnahme',
+    ],
+    applications: ['Chemische Industrie', 'Energiewirtschaft', 'Hüttenwerke', 'Kraftwerke'],
+    icon: 'M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z',
+    image: '/leistung1.jpg',
+  },
+  {
+    id: 'anlagenbau',
+    title: 'Anlagenbau',
+    subtitle: 'Komplexe Projekte, erfahrenes Team',
+    description: 'Für den Bau komplexer Industrieanlagen benötigen Sie spezialisiertes Personal mit fundiertem Know-how. Wir vermitteln Ihnen qualifizierte Monteure, Mechaniker und Techniker für alle Bereiche des Anlagenbaus.',
+    features: [
+      'Mechanische Montage von Maschinen und Anlagen',
+      'Stahlbau und Konstruktion',
+      'Fördertechnik und Automatisierung',
+      'Demontage und Relocation',
+      'Inbetriebnahme und Wartung',
+    ],
+    applications: ['Produktionsanlagen', 'Verarbeitungsindustrie', 'Logistikzentren', 'Kraftwerke'],
+    icon: 'M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z',
+    image: '/leistung2.jpg',
+  },
+  {
+    id: 'behaelterbau',
+    title: 'Behälterbau',
+    subtitle: 'Stabile Konstruktionen, höchste Standards',
+    description: 'Behälterbau erfordert Präzision und Erfahrung. Unsere Fachkräfte sind spezialisiert auf die Herstellung und Montage von Druckbehältern, Silos und Lagertanks nach den geltenden Normen und Vorschriften.',
+    features: [
+      'Behältermontage und -demontage',
+      'Schweißarbeiten an Druckbehältern',
+      'Apparate- und Tankschlosserei',
+      'Innenauskleidungen und Korrosionsschutz',
+      'Druckprüfungen und Dokumentation',
+    ],
+    applications: ['Chemische Industrie', 'Lebensmittelindustrie', 'Pharmaindustrie', 'Wasseraufbereitung'],
+    icon: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4',
+    image: '/leistung3.jpg',
+  },
+  {
+    id: 'tankbau',
+    title: 'Tankbau',
+    subtitle: 'Sichere Lagerlösungen für jede Branche',
+    description: 'Wir stellen Ihnen erfahrenes Personal für den Bau und die Wartung von Lagertanks aller Art zur Verfügung. Von der Bodenplatte bis zum Dach – unsere Fachkräfte beherrschen alle Facetten des Tankbaus.',
+    features: [
+      'Erd- und oberirdische Tanks',
+      'Schweißarbeiten im Tankbau',
+      'Dichtheitsprüfungen und Tests',
+      'Tankrevisionen und Instandsetzung',
+      'Beschichtungsarbeiten',
+    ],
+    applications: ['Mineralölindustrie', 'Chemielagerung', 'Lebensmittellagerung', 'Biogasanlagen'],
+    icon: 'M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4',
+    image: '/leistung4.jpg',
+  },
+  {
+    id: 'kesselbau',
+    title: 'Kesselbau',
+    subtitle: 'Thermische Prozesse in besten Händen',
+    description: 'Kesselanlagen erfordern höchste fachliche Kompetenz. Wir vermitteln spezialisierte Fachkräfte für die Montage, Instandhaltung und Modernisierung von industriellen Kesselanlagen aller Leistungsklassen.',
+    features: [
+      'Dampf- und Heißwasserkessel',
+      'Thermoölanlagen',
+      'Abhitzekessel und Brenner',
+      'Schornstein- und Abgasleitungen',
+      'Wartung und Revision',
+    ],
+    applications: ['Energiewirtschaft', 'Papierindustrie', 'Lebensmittelindustrie', 'Textilindustrie'],
+    icon: 'M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z',
+    image: '/leistung5.jpg',
+  },
+  {
+    id: 'schweisstechnik',
+    title: 'Schweißtechnik',
+    subtitle: 'Verbindungen, die halten',
+    description: 'Schweißarbeiten sind in nahezu allen Industriebereichen unverzichtbar. Wir stellen Ihnen zertifizierte Schweißer für alle gängigen Verfahren und Werkstoffe zur Verfügung – mit den nötigen Prüfbescheinigungen.',
+    features: [
+      'MIG/MAG, WIG, E-Hand-Schweißen',
+      'Schweißen von Stahl, Edelstahl und Aluminium',
+      'Rohrleitungsschweißen (orbital und manuell)',
+      'Schweißnahtprüfungen',
+      'Nachweis von Schweißzertifikaten',
+    ],
+    applications: ['Rohrleitungsbau', 'Behälterbau', 'Stahlbau', 'Maschinenbau'],
+    icon: 'M13 10V3L4 14h7v7l9-11h-7z',
+    image: '/leistung6.jpg',
+  },
+];
+
+const processSteps = [
+  { step: '01', title: 'Bedarfsermittlung', description: 'Wir besprechen Ihren konkreten Personalbedarf, die Qualifikationen und den Zeitraum.' },
+  { step: '02', title: 'Fachkräfteauswahl', description: 'Aus unserem Pool wählen wir die passenden qualifizierten Fachkräfte für Ihr Projekt aus.' },
+  { step: '03', title: 'Schnelle Bereitstellung', description: 'Kurzfristige Bereitstellung des Personals vor Ort – flexibel und zuverlässig.' },
+  { step: '04', title: 'Projektbegleitung', description: 'Während der gesamten Projektlaufzeit stehen wir Ihnen als Ansprechpartner zur Seite.' },
+];
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <Header />
+  
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="relative bg-primary py-20 lg:py-28" aria-labelledby="services-hero-title">
+      <div class="absolute inset-0 opacity-20" aria-hidden="true">
+        <div class="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent"></div>
+      </div>
+      
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <nav aria-label="Breadcrumb">
+            <ol class="mb-4 flex items-center justify-center gap-2 text-sm text-gray-400">
+              <li><a href="/" class="hover:text-accent">Startseite</a></li>
+              <li aria-hidden="true">/</li>
+              <li class="text-accent" aria-current="page">Leistungen</li>
+            </ol>
+          </nav>
+          
+          <h1 id="services-hero-title" class="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Unsere <span class="text-accent">Leistungen</span>
+          </h1>
+          <p class="mx-auto mt-6 max-w-3xl text-lg text-gray-300">
+            Von Rohrleitungsbau bis Schweißtechnik – wir stellen qualifiziertes Fachpersonal für alle Bereiche 
+            des Industriebaus. Entdecken Sie unsere sechs Kernkompetenzen.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Detail Sections -->
+    <section aria-label="Detaillierte Leistungsbeschreibungen">
+      {services.map((service, index) => (
+        <article 
+          id={service.id}
+          class={`py-20 ${index % 2 === 1 ? 'bg-gray-50' : 'bg-white'}`}
+          aria-labelledby={`${service.id}-title`}
+        >
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class={`grid gap-12 lg:grid-cols-2 lg:items-center ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
+              <!-- Image -->
+              <div class={`relative ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
+                <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-gray-200 shadow-lg">
+                  <img 
+                    src={service.image}
+                    alt={`${service.title} - MA Industrieservice`}
+                    class="h-full w-full object-cover"
+                    width="600"
+                    height="450"
+                    loading="lazy"
+                    onerror="this.style.display='none'"
+                  />
+                </div>
+                
+                <!-- Service Badge -->
+                <div class="absolute -bottom-4 -left-4 rounded-xl bg-primary px-6 py-3 shadow-xl">
+                  <div class="flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={service.icon} />
+                    </svg>
+                    <span class="font-semibold text-white">{service.title}</span>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Content -->
+              <div class={index % 2 === 1 ? 'lg:order-1' : ''}>
+                <span class="text-sm font-semibold uppercase tracking-wider text-accent">{service.subtitle}</span>
+                <h2 id={`${service.id}-title`} class="mt-2 text-3xl font-bold text-primary">{service.title}</h2>
+                <p class="mt-4 text-lg text-gray-600">{service.description}</p>
+                
+                <!-- Features -->
+                <div class="mt-8">
+                  <h3 class="text-sm font-semibold uppercase tracking-wider text-primary">Leistungsumfang</h3>
+                  <ul class="mt-4 space-y-3" role="list">
+                    {service.features.map((feature) => (
+                      <li class="flex items-start gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0 text-accent" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="text-gray-700">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                
+                <!-- Applications -->
+                <div class="mt-8">
+                  <h3 class="text-sm font-semibold uppercase tracking-wider text-primary">Einsatzbereiche</h3>
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    {service.applications.map((app) => (
+                      <span class="rounded-full bg-accent/10 px-3 py-1 text-sm font-medium text-primary">
+                        {app}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                
+                <!-- CTA -->
+                <div class="mt-8">
+                  <a 
+                    href={`/kontakt/?gewerk=${service.id}`}
+                    class="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-primary/90"
+                  >
+                    <span>Anfrage für {service.title}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <!-- Process Section -->
+    <section class="bg-primary py-24" aria-labelledby="process-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="text-sm font-semibold uppercase tracking-wider text-accent">So funktioniert's</span>
+          <h2 id="process-title" class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Unser Prozess
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-300">
+            Einfach, schnell und unkompliziert – so beschaffen wir qualifiziertes Fachpersonal für Ihre Projekte.
+          </p>
+        </div>
+        
+        <div class="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          {processSteps.map((step) => (
+            <div class="relative rounded-2xl bg-white/5 p-8 backdrop-blur">
+              <span class="text-5xl font-bold text-accent/20">{step.step}</span>
+              <h3 class="mt-4 text-xl font-semibold text-white">{step.title}</h3>
+              <p class="mt-2 text-gray-400">{step.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24" aria-labelledby="services-cta-title">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <h2 id="services-cta-title" class="text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+          Haben wir Ihr Interesse geweckt?
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
+          Kontaktieren Sie uns für ein unverbindliches Gespräch. Gemeinsam finden wir die passende Lösung für Ihr Projekt.
+        </p>
+        
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a 
+            href="/kontakt/"
+            class="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-8 py-4 text-base font-semibold text-primary transition-all hover:bg-accent/90 hover:shadow-lg"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+            </svg>
+            <span>Kostenlose Beratung anfordern</span>
+          </a>
+          
+          <a 
+            href="tel:+4923276897821"
+            class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-primary px-8 py-4 text-base font-semibold text-primary transition-all hover:bg-primary hover:text-white"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+            </svg>
+            <span>02327 68 978 21</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+  <CookieBanner />
+</Layout>

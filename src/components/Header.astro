@@ -1,0 +1,151 @@
+---
+const navItems = [
+  { label: 'Startseite', href: '/' },
+  { label: 'Leistungen', href: '/leistungen/' },
+  { label: 'Über Uns', href: '/ueber-uns/' },
+  { label: 'Karriere', href: '/karriere/' },
+  { label: 'Kontakt', href: '/kontakt/' },
+];
+
+const phoneNumber = '02327 68 978 21';
+const phoneLink = 'tel:+4923276897821';
+---
+
+<header class="sticky top-0 z-50 bg-white shadow-md transition-all duration-300" id="main-header">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between lg:h-20">
+      <!-- Logo -->
+      <a href="/" class="flex items-center" aria-label="MA Industrieservice - Zur Startseite">
+        <img 
+          src="/logo.jpg" 
+          alt="MA Industrieservice" 
+          class="h-10 w-auto object-contain lg:h-12"
+          width="120"
+          height="48"
+        />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:block" aria-label="Hauptnavigation">
+        <ul class="flex items-center gap-8">
+          {navItems.map((item) => (
+            <li>
+              <a 
+                href={item.href}
+                class="relative text-sm font-medium text-gray-600 transition-colors hover:text-primary focus:text-primary"
+                aria-current={Astro.url.pathname === item.href ? 'page' : undefined}
+              >
+                {item.label}
+                {Astro.url.pathname === item.href && (
+                  <span class="absolute -bottom-1 left-0 h-0.5 w-full bg-accent" aria-hidden="true"></span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <!-- CTA Button (Desktop) -->
+      <a 
+        href={phoneLink}
+        class="hidden items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-primary transition-all hover:bg-accent/90 hover:shadow-lg lg:inline-flex"
+        aria-label={`Jetzt anrufen: ${phoneNumber}`}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+        </svg>
+        <span>{phoneNumber}</span>
+      </a>
+
+      <!-- Mobile Menu Button -->
+      <button 
+        type="button"
+        id="mobile-menu-button"
+        class="inline-flex items-center justify-center rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-primary lg:hidden"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Menü öffnen"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 menu-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 close-icon hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden border-t border-gray-200 bg-white lg:hidden" role="dialog" aria-modal="true" aria-label="Mobiles Menü">
+    <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6">
+      <nav aria-label="Mobile Navigation">
+        <ul class="space-y-3">
+          {navItems.map((item) => (
+            <li>
+              <a 
+                href={item.href}
+                class="block rounded-lg px-4 py-3 text-base font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-primary"
+                aria-current={Astro.url.pathname === item.href ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      
+      <!-- Mobile CTA -->
+      <div class="mt-6 border-t border-gray-200 pt-6">
+        <a 
+          href={phoneLink}
+          class="flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-3 text-base font-semibold text-primary transition-all hover:bg-accent/90"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+          </svg>
+          <span>Jetzt anrufen: {phoneNumber}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Mobile Menu Toggle
+  const menuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = menuButton?.querySelector('.menu-icon');
+  const closeIcon = menuButton?.querySelector('.close-icon');
+
+  function toggleMenu() {
+    const isExpanded = menuButton?.getAttribute('aria-expanded') === 'true';
+    
+    menuButton?.setAttribute('aria-expanded', (!isExpanded).toString());
+    mobileMenu?.classList.toggle('hidden');
+    menuIcon?.classList.toggle('hidden');
+    closeIcon?.classList.toggle('hidden');
+    
+    // Update aria-label
+    menuButton?.setAttribute('aria-label', isExpanded ? 'Menü öffnen' : 'Menü schließen');
+  }
+
+  menuButton?.addEventListener('click', toggleMenu);
+
+  // Close menu when clicking outside
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node;
+    if (!mobileMenu?.contains(target) && !menuButton?.contains(target)) {
+      if (!mobileMenu?.classList.contains('hidden')) {
+        toggleMenu();
+      }
+    }
+  });
+
+  // Close menu on escape key
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !mobileMenu?.classList.contains('hidden')) {
+      toggleMenu();
+    }
+  });
+</script>

@@ -1,0 +1,275 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import '../styles/global.css';
+
+const pageTitle = 'Datenschutz | MA Industrieservice';
+const pageDescription = 'Datenschutzerklärung von MA Industrieservice. Informationen zur Verarbeitung Ihrer personenbezogenen Daten nach DSGVO.';
+
+const contactInfo = {
+  company: 'MA Industrieservice',
+  owner: 'Mahir Aktas',
+  address: 'Langenbach 11, 44866 Bochum',
+  email: 'ma-industrieservice@outlook.com',
+  phone: '02327 68 978 21',
+};
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <Header />
+  
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="bg-primary py-16" aria-labelledby="privacy-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb">
+          <ol class="mb-4 flex items-center gap-2 text-sm text-gray-400">
+            <li><a href="/" class="hover:text-accent">Startseite</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-accent" aria-current="page">Datenschutz</li>
+          </ol>
+        </nav>
+        
+        <h1 id="privacy-title" class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Datenschutzerklärung
+        </h1>
+        <p class="mt-4 text-lg text-gray-300">
+          Informationen zum Datenschutz bei MA Industrieservice
+        </p>
+      </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="py-16">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="prose prose-lg max-w-none">
+          
+          <p class="text-gray-600">
+            Wir freuen uns sehr über Ihr Interesse an unserem Unternehmen. Datenschutz hat einen 
+            besonders hohen Stellenwert für uns. Eine Nutzung der Internetseiten der MA Industrieservice 
+            ist grundsätzlich ohne jede Angabe personenbezogener Daten möglich.
+          </p>
+
+          <hr class="my-8 border-gray-200" />
+
+          <!-- 1. Verantwortlicher -->
+          <h2 class="text-2xl font-bold text-primary">1. Verantwortlicher</h2>
+          
+          <div class="mt-6 not-italic">
+            <p class="font-semibold text-primary">{contactInfo.company}</p>
+            <p>Inhaber: {contactInfo.owner}</p>
+            <p>{contactInfo.address}</p>
+            <p class="mt-4">
+              <strong>Telefon:</strong>{' '}
+              <a href={`tel:+49${contactInfo.phone.replace(/\D/g, '').substring(1)}`} class="text-accent hover:underline">
+                {contactInfo.phone}
+              </a>
+            </p>
+            <p>
+              <strong>E-Mail:</strong>{' '}
+              <a href={`mailto:${contactInfo.email}`} class="text-accent hover:underline">
+                {contactInfo.email}
+              </a>
+            </p>
+          </div>
+
+          <hr class="my-8 border-gray-200" />
+
+          <!-- 2. Hosting -->
+          <h2 class="text-2xl font-bold text-primary">2. Hosting</h2>
+          
+          <div class="mt-6 space-y-4">
+            <p>
+              Diese Website wird bei <strong>Netlify, Inc.</strong> gehostet:
+            </p>
+            <p class="not-italic">
+              Netlify, Inc.<br />
+              512 2nd Street, Suite 200<br />
+              San Francisco, CA 94107<br />
+              USA
+            </p>
+            <p>
+              Netlify ist unter dem Privacy-Shield-Abkommen zertifiziert und bietet eine 
+              Garantie, das europäische Datenschutzrecht einzuhalten 
+              (<a href="https://www.privacyshield.gov/participant?id=a2zt00000008R7EAAU" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">Privacy Shield Zertifizierung</a>).
+            </p>
+            <p>
+              Wir nutzen Netlify auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Wir haben ein 
+              berechtigtes Interesse an einer möglichst zuverlässigen Darstellung unserer Website.
+            </p>
+          </div>
+
+          <hr class="my-8 border-gray-200" />
+
+          <!-- 3. Cookies -->
+          <h2 class="text-2xl font-bold text-primary">3. Cookies</h2>
+          
+          <div class="mt-6 space-y-4">
+            <p>
+              Unsere Internetseiten verwenden so genannte „Cookies“. Cookies sind kleine Textdateien 
+              und richten auf Ihrem Endgerät keinen Schaden an. Sie werden entweder vorübergehend 
+              für die Dauer einer Sitzung (Session-Cookies) oder dauerhaft (permanente Cookies) 
+              auf Ihrem Endgerät gespeichert.
+            </p>
+            <p>
+              <strong>Essentielle Cookies:</strong> Diese Cookies sind für den Betrieb der Website 
+              erforderlich und können nicht deaktiviert werden. Sie speichern beispielsweise Ihre 
+              Cookie-Einstellungen.
+            </p>
+            <p>
+              <strong>Analyse-Cookies:</strong> Diese Cookies helfen uns zu verstehen, wie Besucher 
+              mit unserer Website interagieren. Die Daten werden anonymisiert erfasst.
+            </p>
+            <p>
+              Sie können Ihre Cookie-Einstellungen jederzeit über unseren Cookie-Banner anpassen 
+              oder Ihre Einwilligung widerrufen.
+            </p>
+          </div>
+
+          <hr class="my-8 border-gray-200" />
+
+          <!-- 4. Kontaktformular -->
+          <h2 class="text-2xl font-bold text-primary">4. Kontaktformular</h2>
+          
+          <div class="mt-6 space-y-4">
+            <p>
+              Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus 
+              dem Anfrageformular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks 
+              Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert.
+            </p>
+            <p>
+              Zur Verarbeitung der Formulardaten nutzen wir den Dienst <strong>Web3Forms</strong>. 
+              Der Anbieter ist:<br />
+              <span class="not-italic">Web3Forms, 340 S Lemon Ave #5518, Walnut, CA 91789, USA</span>
+            </p>
+            <p>
+              Web3Forms wird auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO (Verarbeitung zur 
+              Erfüllung eines Vertrags oder vorvertraglicher Maßnahmen) sowie Art. 6 Abs. 1 lit. f 
+              DSGVO (berechtigtes Interesse) verwendet.
+            </p>
+            <p>
+              Die von Ihnen im Kontaktformular eingegebenen Daten verbleiben bei uns, bis Sie uns 
+              zur Löschung auffordern, Ihre Einwilligung zur Speicherung widerrufen oder der Zweck 
+              für die Datenspeicherung entfällt (z. B. nach abgeschlossener Bearbeitung Ihrer Anfrage).
+            </p>
+          </div>
+
+          <hr class="my-8 border-gray-200" />
+
+          <!-- 5. Verarbeitete Daten -->
+          <h2 class="text-2xl font-bold text-primary">5. Verarbeitete Datenkategorien</h2>
+          
+          <div class="mt-6">
+            <p>Wir verarbeiten folgende personenbezogene Daten:</p>
+            <ul class="mt-4 list-disc pl-6 space-y-2">
+              <li><strong>Bestandsdaten:</strong> Firmenname, Name des Ansprechpartners</li>
+              <li><strong>Kontaktdaten:</strong> E-Mail-Adresse, Telefonnummer</li>
+              <li><strong>Inhaltsdaten:</strong> Informationen zu Ihrem Projekt/Anfrage</li>
+              <li><strong>Nutzungsdaten:</strong> IP-Adresse, Zeitstempel (bei Website-Besuch)</li>
+            </ul>
+          </div>
+
+          <hr class="my-8 border-gray-200" />
+
+          <!-- 6. Rechtsgrundlagen -->
+          <h2 class="text-2xl font-bold text-primary">6. Rechtsgrundlagen der Verarbeitung</h2>
+          
+          <div class="mt-6 space-y-4">
+            <p>Die Verarbeitung Ihrer Daten erfolgt auf folgender Rechtsgrundlage:</p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>
+                <strong>Art. 6 Abs. 1 lit. a DSGVO:</strong> Einwilligung (z. B. für Cookies, Kontaktformular)
+              </li>
+              <li>
+                <strong>Art. 6 Abs. 1 lit. b DSGVO:</strong> Vertragserfüllung oder vorvertragliche Maßnahmen
+              </li>
+              <li>
+                <strong>Art. 6 Abs. 1 lit. f DSGVO:</strong> Berechtigtes Interesse (z. B. Website-Betrieb)
+              </li>
+            </ul>
+          </div>
+
+          <hr class="my-8 border-gray-200" />
+
+          <!-- 7. Speicherdauer -->
+          <h2 class="text-2xl font-bold text-primary">7. Speicherdauer</h2>
+          
+          <div class="mt-6 space-y-4">
+            <p>
+              Wir speichern Ihre personenbezogenen Daten nur so lange, wie dies zur Erreichung der 
+              jeweiligen Zwecke erforderlich ist oder wie es gesetzliche Aufbewahrungsfristen vorsehen:
+            </p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li><strong>Kontaktanfragen:</strong> Bis zur abschließenden Bearbeitung, maximal 2 Jahre</li>
+              <li><strong>Geschäftsbriefe:</strong> 6 Jahre (§ 257 HGB)</li>
+              <li><strong>Buchungsbelege:</strong> 10 Jahre (§ 147 AO)</li>
+              <li><strong>Cookie-Einstellungen:</strong> 1 Jahr</li>
+            </ul>
+          </div>
+
+          <hr class="my-8 border-gray-200" />
+
+          <!-- 8. Ihre Rechte -->
+          <h2 class="text-2xl font-bold text-primary">8. Ihre Rechte</h2>
+          
+          <div class="mt-6 space-y-4">
+            <p>Sie haben folgende Rechte bezüglich Ihrer personenbezogenen Daten:</p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li><strong>Recht auf Auskunft (Art. 15 DSGVO):</strong> Sie können jederzeit Auskunft über Ihre bei uns gespeicherten Daten verlangen.</li>
+              <li><strong>Recht auf Berichtigung (Art. 16 DSGVO):</strong> Sie können die Berichtigung unrichtiger Daten verlangen.</li>
+              <li><strong>Recht auf Löschung (Art. 17 DSGVO):</strong> Sie können die Löschung Ihrer Daten verlangen („Recht auf Vergessenwerden").</li>
+              <li><strong>Recht auf Einschränkung (Art. 18 DSGVO):</strong> Sie können die Einschränkung der Verarbeitung verlangen.</li>
+              <li><strong>Recht auf Datenübertragbarkeit (Art. 20 DSGVO):</strong> Sie können Ihre Daten in einem strukturierten Format erhalten.</li>
+              <li><strong>Widerspruchsrecht (Art. 21 DSGVO):</strong> Sie können der Verarbeitung widersprechen.</li>
+              <li><strong>Beschwerderecht (Art. 77 DSGVO):</strong> Sie können sich bei einer Aufsichtsbehörde beschweren.</li>
+            </ul>
+            <p class="mt-4">
+              Zur Ausübung Ihrer Rechte kontaktieren Sie uns bitte unter den oben angegebenen Kontaktdaten.
+            </p>
+          </div>
+
+          <hr class="my-8 border-gray-200" />
+
+          <!-- 9. Datensicherheit -->
+          <h2 class="text-2xl font-bold text-primary">9. Datensicherheit</h2>
+          
+          <div class="mt-6 space-y-4">
+            <p>
+              Wir setzen technische und organisatorische Sicherheitsmaßnahmen ein, um Ihre Daten 
+              gegen Manipulation, Verlust, Zerstörung oder gegen den Zugriff unberechtigter Personen 
+              zu schützen. Unsere Sicherheitsmaßnahmen werden entsprechend der technologischen 
+              Entwicklung fortlaufend verbessert.
+            </p>
+            <p>
+              Unsere Website nutzt <strong>SSL-Verschlüsselung</strong> (HTTPS) zum Schutz Ihrer Daten 
+              bei der Übertragung.
+            </p>
+          </div>
+
+          <hr class="my-8 border-gray-200" />
+
+          <!-- 10. Aktualisierung -->
+          <h2 class="text-2xl font-bold text-primary">10. Aktualisierung der Datenschutzerklärung</h2>
+          
+          <div class="mt-6">
+            <p>
+              Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie stets den 
+              aktuellen rechtlichen Anforderungen entspricht oder um Änderungen unserer Leistungen 
+              in der Datenschutzerklärung umzusetzen. Für Ihren erneuten Besuch gilt dann die neue 
+              Datenschutzerklärung.
+            </p>
+            <p class="mt-4 text-sm text-gray-500">
+              <strong>Stand:</strong> März 2026
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+  <CookieBanner />
+</Layout>

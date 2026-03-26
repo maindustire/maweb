@@ -1,0 +1,10 @@
+# Platzhalter-Datei für Schriftarten
+
+Hier kommen die Inter-Font-Dateien:
+- inter-regular.woff2
+- inter-medium.woff2
+- inter-semibold.woff2
+- inter-bold.woff2
+
+Lade die Schriftarten von https://fonts.google.com/specimen/Inter herunter 
+und konvertiere sie zu WOFF2, oder nutze ein Tool wie google-webfonts-helper.

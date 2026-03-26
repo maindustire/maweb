@@ -1,0 +1,190 @@
+---
+// Cookie Banner Component - DSGVO konform
+---
+
+<div 
+  id="cookie-banner" 
+  class="fixed bottom-0 left-0 right-0 z-50 translate-y-full transform bg-white shadow-2xl transition-transform duration-300 border-t border-gray-200"
+  role="dialog" 
+  aria-modal="true"
+  aria-labelledby="cookie-title"
+  aria-describedby="cookie-description"
+>
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      
+      <!-- Content -->
+      <div class="flex-1">
+        <h2 id="cookie-title" class="text-lg font-semibold text-primary">Datenschutz-Einstellungen</h2>
+        <p id="cookie-description" class="mt-2 text-sm leading-relaxed text-gray-600">
+          Wir verwenden Cookies und ähnliche Technologien, um Ihnen die bestmögliche Erfahrung auf unserer Website zu bieten. 
+          Sie können Ihre Präferenzen unten anpassen. Weitere Informationen finden Sie in unserer 
+          <a href="/datenschutz/" class="text-accent underline hover:no-underline">Datenschutzerklärung</a>.
+        </p>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <!-- Essential Only -->
+        <button
+          type="button"
+          id="cookie-essential"
+          class="order-3 rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:border-gray-400 hover:text-primary sm:order-1"
+        >
+          Nur Essentielle
+        </button>
+        
+        <!-- Reject All -->
+        <button
+          type="button"
+          id="cookie-reject"
+          class="order-2 rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:border-gray-400 hover:text-primary"
+        >
+          Ablehnen
+        </button>
+        
+        <!-- Accept All -->
+        <button
+          type="button"
+          id="cookie-accept"
+          class="order-1 rounded-lg bg-accent px-6 py-2.5 text-sm font-semibold text-primary transition-all hover:bg-accent/90 hover:shadow-lg sm:order-3"
+        >
+          Alle akzeptieren
+        </button>
+      </div>
+    </div>
+
+    <!-- Cookie Details Toggle -->
+    <div class="mt-4 border-t border-gray-200 pt-4">
+      <button
+        type="button"
+        id="cookie-details-toggle"
+        class="flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-gray-700"
+        aria-expanded="false"
+        aria-controls="cookie-details"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform" id="cookie-details-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+        </svg>
+        <span>Cookie-Details anzeigen</span>
+      </button>
+      
+      <div id="cookie-details" class="mt-4 hidden space-y-4">
+        <!-- Essential Cookies -->
+        <div class="flex items-start gap-4 rounded-lg bg-gray-100 p-4">
+          <div class="flex h-5 items-center">
+            <input 
+              type="checkbox" 
+              checked 
+              disabled 
+              class="h-4 w-4 rounded border-gray-300 bg-gray-200 text-accent"
+              aria-label="Essentielle Cookies (immer aktiv)"
+            />
+          </div>
+          <div class="flex-1">
+            <h3 class="text-sm font-medium text-primary">Essentielle Cookies</h3>
+            <p class="mt-1 text-xs text-gray-600">
+              Diese Cookies sind für die grundlegende Funktionalität der Website erforderlich und können nicht deaktiviert werden. 
+              Sie speichern beispielsweise Ihre Cookie-Einstellungen.
+            </p>
+          </div>
+          <span class="text-xs font-medium text-accent">Immer aktiv</span>
+        </div>
+        
+        <!-- Analytics Cookies -->
+        <div class="flex items-start gap-4 rounded-lg bg-gray-100 p-4">
+          <div class="flex h-5 items-center">
+            <input 
+              type="checkbox" 
+              id="cookie-analytics"
+              class="h-4 w-4 rounded border-gray-300 bg-white text-accent focus:ring-accent"
+            />
+          </div>
+          <div class="flex-1">
+            <h3 class="text-sm font-medium text-primary">Analyse & Statistik</h3>
+            <p class="mt-1 text-xs text-gray-600">
+              Diese Cookies helfen uns zu verstehen, wie Besucher mit unserer Website interagieren, 
+              indem sie Informationen anonym sammeln und melden.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Cookie Banner Logic
+  (function() {
+    const COOKIE_KEY = 'cookie-consent';
+    const COOKIE_EXPIRY_DAYS = 365;
+    
+    const banner = document.getElementById('cookie-banner');
+    const btnAccept = document.getElementById('cookie-accept');
+    const btnReject = document.getElementById('cookie-reject');
+    const btnEssential = document.getElementById('cookie-essential');
+    const detailsToggle = document.getElementById('cookie-details-toggle');
+    const details = document.getElementById('cookie-details');
+    const detailsIcon = document.getElementById('cookie-details-icon');
+    
+    // Check for existing consent
+    const existingConsent = localStorage.getItem(COOKIE_KEY);
+    
+    // Show banner if no consent exists
+    if (!existingConsent) {
+      setTimeout(() => {
+        banner?.classList.remove('translate-y-full');
+      }, 1000);
+    }
+    
+    // Helper function to set cookie consent
+    function setConsent(consent: string) {
+      localStorage.setItem(COOKIE_KEY, consent);
+      
+      // Update data attribute on html element
+      document.documentElement.dataset.consent = consent;
+      
+      // Hide banner
+      banner?.classList.add('translate-y-full');
+      
+      // Dispatch custom event for other scripts
+      window.dispatchEvent(new CustomEvent('cookieConsentChanged', { 
+        detail: { consent } 
+      }));
+    }
+    
+    // Accept All
+    btnAccept?.addEventListener('click', () => {
+      setConsent('all');
+    });
+    
+    // Reject All
+    btnReject?.addEventListener('click', () => {
+      setConsent('none');
+    });
+    
+    // Essential Only
+    btnEssential?.addEventListener('click', () => {
+      setConsent('essential');
+    });
+    
+    // Toggle Details
+    detailsToggle?.addEventListener('click', () => {
+      const isExpanded = detailsToggle.getAttribute('aria-expanded') === 'true';
+      detailsToggle.setAttribute('aria-expanded', (!isExpanded).toString());
+      details?.classList.toggle('hidden');
+      detailsIcon?.classList.toggle('rotate-180');
+    });
+    
+    // Analytics checkbox change
+    const analyticsCheckbox = document.getElementById('cookie-analytics') as HTMLInputElement | null;
+    analyticsCheckbox?.addEventListener('change', (e) => {
+      const target = e.target as HTMLInputElement;
+      if (target.checked) {
+        document.documentElement.dataset.analytics = 'enabled';
+      } else {
+        document.documentElement.dataset.analytics = 'disabled';
+      }
+    });
+  })();
+</script>

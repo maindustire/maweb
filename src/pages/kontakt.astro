@@ -1,0 +1,360 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import '../styles/global.css';
+
+const pageTitle = 'Kontakt | MA Industrieservice - Angebot anfordern';
+const pageDescription = 'Kontaktieren Sie MA Industrieservice für ein unverbindliches Angebot. Tel: 02327 68 978 21 | E-Mail: ma-industrieservice@outlook.com';
+
+const contactInfo = {
+  company: 'MA Industrieservice',
+  name: 'Mahir Aktas',
+  street: 'Langenbach 11',
+  city: '44866 Bochum',
+  phone: '02327 68 978 21',
+  mobile: '0171 7931981',
+  email: 'ma-industrieservice@outlook.com',
+  vatId: 'DE361777996',
+};
+
+const gewerke = [
+  { value: '', label: 'Bitte wählen...' },
+  { value: 'rohrleitungsbau', label: 'Rohrleitungsbau' },
+  { value: 'anlagenbau', label: 'Anlagenbau' },
+  { value: 'behaelterbau', label: 'Behälterbau' },
+  { value: 'tankbau', label: 'Tankbau' },
+  { value: 'kesselbau', label: 'Kesselbau' },
+  { value: 'schweisstechnik', label: 'Schweißtechnik' },
+  { value: 'sonstiges', label: 'Sonstiges / Mehrere Gewerke' },
+];
+
+// Get pre-selected gewerk from URL if present
+const url = Astro.url;
+const preselectedGewerk = url.searchParams.get('gewerk') || '';
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <Header />
+  
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="relative bg-primary py-16 lg:py-20" aria-labelledby="contact-hero-title">
+      <div class="absolute inset-0 opacity-10" aria-hidden="true">
+        <div class="absolute left-0 top-0 h-64 w-64 rounded-full bg-accent blur-3xl"></div>
+      </div>
+      
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <nav aria-label="Breadcrumb">
+            <ol class="mb-4 flex items-center justify-center gap-2 text-sm text-gray-400">
+              <li><a href="/" class="hover:text-accent">Startseite</a></li>
+              <li aria-hidden="true">/</li>
+              <li class="text-accent" aria-current="page">Kontakt</li>
+            </ol>
+          </nav>
+          
+          <h1 id="contact-hero-title" class="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Kontaktieren Sie <span class="text-accent">uns</span>
+          </h1>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-300">
+            Haben Sie Fragen oder benötigen Sie ein unverbindliches Angebot? 
+            Wir freuen uns auf Ihre Nachricht und melden uns schnellstmöglich bei Ihnen.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-16 lg:py-24" aria-labelledby="contact-form-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-5">
+          
+          <!-- Contact Info Sidebar -->
+          <div class="lg:col-span-2">
+            <div class="rounded-2xl bg-gray-50 p-8">
+              <h2 class="text-xl font-semibold text-primary">Direkter Kontakt</h2>
+              <p class="mt-2 text-gray-600">
+                Erreichen Sie uns direkt – wir sind für Sie da.
+              </p>
+              
+              <address class="mt-8 not-italic space-y-6">
+                <!-- Company Info -->
+                <div class="flex items-start gap-4">
+                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-primary">{contactInfo.company}</p>
+                    <p class="text-gray-600">Inhaber: {contactInfo.name}</p>
+                    <p class="text-sm text-gray-500">USt-ID: {contactInfo.vatId}</p>
+                  </div>
+                </div>
+                
+                <!-- Address -->
+                <div class="flex items-start gap-4">
+                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-primary">Adresse</p>
+                    <p class="text-gray-600">{contactInfo.street}</p>
+                    <p class="text-gray-600">{contactInfo.city}</p>
+                  </div>
+                </div>
+                
+                <!-- Phone -->
+                <div class="flex items-start gap-4">
+                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-primary">Telefon</p>
+                    <a href={`tel:+49${contactInfo.phone.replace(/\D/g, '').substring(1)}`} class="block text-gray-600 hover:text-accent transition-colors">
+                      {contactInfo.phone} (Festnetz)
+                    </a>
+                    <a href={`tel:+49${contactInfo.mobile.replace(/\D/g, '').substring(1)}`} class="block text-gray-600 hover:text-accent transition-colors">
+                      {contactInfo.mobile} (Mobil)
+                    </a>
+                  </div>
+                </div>
+                
+                <!-- Email -->
+                <div class="flex items-start gap-4">
+                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                      <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-primary">E-Mail</p>
+                    <a href={`mailto:${contactInfo.email}`} class="text-gray-600 hover:text-accent transition-colors break-all">
+                      {contactInfo.email}
+                    </a>
+                  </div>
+                </div>
+              </address>
+              
+              <!-- Quick Action -->
+              <div class="mt-8 border-t border-gray-200 pt-8">
+                <a 
+                  href={`tel:+49${contactInfo.phone.replace(/\D/g, '').substring(1)}`}
+                  class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-4 text-base font-semibold text-white transition-all hover:bg-primary/90"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                  </svg>
+                  <span>Jetzt anrufen</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Contact Form -->
+          <div class="lg:col-span-3">
+            <div class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+              <h2 id="contact-form-title" class="text-xl font-semibold text-primary">Anfrage senden</h2>
+              <p class="mt-2 text-gray-600">
+                Füllen Sie das Formular aus und wir melden uns innerhalb von 24 Stunden bei Ihnen.
+              </p>
+              
+              <form 
+                action="https://api.web3forms.com/submit" 
+                method="POST"
+                class="mt-8 space-y-6"
+                aria-label="Kontaktformular"
+              >
+                <!-- Web3Forms Configuration -->
+                <!-- WICHTIG: Ersetzen Sie den folgenden Wert durch Ihren Web3Forms Access Key -->
+                <!-- Holen Sie sich Ihren kostenlosen Key auf: https://web3forms.com/ -->
+                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+                <input type="hidden" name="subject" value="Neue Kontaktanfrage - MA Industrieservice" />
+                <input type="hidden" name="from_name" value="MA Industrieservice Website" />
+                <input type="hidden" name="redirect" value={`${Astro.url.origin}/kontakt/erfolg/`} />
+                
+                <!-- Honeypot Spam Protection -->
+                <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                
+                <!-- Form Fields Grid -->
+                <div class="grid gap-6 md:grid-cols-2">
+                  <!-- Firmenname -->
+                  <div>
+                    <label for="company" class="block text-sm font-medium text-primary">
+                      Firmenname <span class="text-red-500">*</span>
+                    </label>
+                    <input 
+                      type="text"
+                      id="company"
+                      name="company"
+                      required
+                      autocomplete="organization"
+                      class="mt-2 block w-full rounded-lg border border-gray-300 px-4 py-3 text-primary placeholder-gray-400 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                      placeholder="Ihre Firma GmbH"
+                    />
+                  </div>
+                  
+                  <!-- Ansprechpartner -->
+                  <div>
+                    <label for="name" class="block text-sm font-medium text-primary">
+                      Ansprechpartner <span class="text-red-500">*</span>
+                    </label>
+                    <input 
+                      type="text"
+                      id="name"
+                      name="name"
+                      required
+                      autocomplete="name"
+                      class="mt-2 block w-full rounded-lg border border-gray-300 px-4 py-3 text-primary placeholder-gray-400 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                      placeholder="Max Mustermann"
+                    />
+                  </div>
+                </div>
+                
+                <div class="grid gap-6 md:grid-cols-2">
+                  <!-- E-Mail -->
+                  <div>
+                    <label for="email" class="block text-sm font-medium text-primary">
+                      E-Mail <span class="text-red-500">*</span>
+                    </label>
+                    <input 
+                      type="email"
+                      id="email"
+                      name="email"
+                      required
+                      autocomplete="email"
+                      pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                      class="mt-2 block w-full rounded-lg border border-gray-300 px-4 py-3 text-primary placeholder-gray-400 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                      placeholder="max@beispiel.de"
+                    />
+                  </div>
+                  
+                  <!-- Telefon -->
+                  <div>
+                    <label for="phone" class="block text-sm font-medium text-primary">
+                      Telefon
+                    </label>
+                    <input 
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      autocomplete="tel"
+                      pattern="[0-9\s\+\-\(\)]{6,}"
+                      title="Bitte geben Sie eine gültige Telefonnummer ein"
+                      class="mt-2 block w-full rounded-lg border border-gray-300 px-4 py-3 text-primary placeholder-gray-400 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                      placeholder="02327 123456"
+                    />
+                  </div>
+                </div>
+                
+                <!-- Gewerk/Bedarf -->
+                <div>
+                  <label for="gewerk" class="block text-sm font-medium text-primary">
+                    Gewerk / Bedarf <span class="text-red-500">*</span>
+                  </label>
+                  <select 
+                    id="gewerk"
+                    name="gewerk"
+                    required
+                    class="mt-2 block w-full rounded-lg border border-gray-300 px-4 py-3 text-primary focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                  >
+                    {gewerke.map((g) => (
+                      <option value={g.value} selected={g.value === preselectedGewerk}>
+                        {g.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                
+                <!-- Nachricht -->
+                <div>
+                  <label for="message" class="block text-sm font-medium text-primary">
+                    Nachricht / Projektbeschreibung <span class="text-red-500">*</span>
+                  </label>
+                  <textarea 
+                    id="message"
+                    name="message"
+                    rows="5"
+                    required
+                    class="mt-2 block w-full rounded-lg border border-gray-300 px-4 py-3 text-primary placeholder-gray-400 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent resize-y"
+                    placeholder="Beschreiben Sie kurz Ihr Projekt und Ihren Personalbedarf..."
+                  ></textarea>
+                </div>
+                
+                <!-- DSGVO Checkbox -->
+                <div class="flex items-start gap-3">
+                  <div class="flex h-5 items-center">
+                    <input 
+                      type="checkbox"
+                      id="dsgvo"
+                      name="dsgvo"
+                      required
+                      class="h-4 w-4 rounded border-gray-300 text-accent focus:ring-accent"
+                    />
+                  </div>
+                  <label for="dsgvo" class="text-sm text-gray-600">
+                    Ich habe die <a href="/datenschutz/" class="text-accent underline hover:no-underline" target="_blank">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten gemäß DSGVO zu. <span class="text-red-500">*</span>
+                  </label>
+                </div>
+                
+                <!-- Submit Button -->
+                <div>
+                  <button 
+                    type="submit"
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-8 py-4 text-base font-semibold text-primary transition-all hover:bg-accent/90 hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <span>Anfrage senden</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                  </button>
+                </div>
+                
+                <p class="text-xs text-gray-500 text-center">
+                  Diese Seite ist durch reCAPTCHA geschützt. Es gelten die 
+                  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-accent underline">Google Datenschutzbestimmungen</a> und 
+                  <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" class="text-accent underline">Nutzungsbedingungen</a>.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="border-t border-gray-200 bg-gray-50 py-16" aria-labelledby="map-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8">
+          <h2 id="map-title" class="text-2xl font-bold text-primary">So finden Sie uns</h2>
+          <p class="mt-2 text-gray-600">Langenbach 11, 44866 Bochum</p>
+        </div>
+        
+        <!-- Google Maps Embed -->
+        <div class="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-gray-200 shadow-lg">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2483.556226322667!2d7.280847315769!3d51.483028179629!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47b91b1c0e0d0d3d%3A0x0!2sLangenbach%2011%2C%2044866%20Bochum!5e0!3m2!1sde!2sde!4v1700000000000!5m2!1sde!2sde"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Google Maps - MA Industrieservice in Bochum"
+            class="absolute inset-0"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+  <CookieBanner />
+</Layout>

@@ -1,0 +1,90 @@
+---
+// Font Awesome Icon Component - OPTIMIZED VERSION
+import { library, icon } from '@fortawesome/fontawesome-svg-core';
+import { 
+  faPhone, faEnvelope, faLocationDot, faBuilding,
+  faCheckCircle, faCheck, faArrowRight, faArrowLeft,
+  faBars, faXmark, faCircleInfo, faHome, faUser, faUsers,
+  faIndustry, faTools, faFire, faCog, faAward,
+  faCertificate, faShieldHalved, faHandshake, faClock, faStar,
+  faMapMarkerAlt, faMobileAlt, faGlobe, faPaperPlane,
+  faChevronRight, faChevronLeft, faChevronDown, faChevronUp,
+  faExternalLinkAlt, faDownload, faMagnifyingGlass,
+  faBriefcase, faIdCard, faAddressCard
+} from '@fortawesome/free-solid-svg-icons';
+
+// Add ONLY used icons to library
+library.add(
+  faPhone, faEnvelope, faLocationDot, faBuilding,
+  faCheckCircle, faCheck, faArrowRight, faArrowLeft,
+  faBars, faXmark, faCircleInfo, faHome, faUser, faUsers,
+  faIndustry, faTools, faFire, faCog, faAward,
+  faCertificate, faShieldHalved, faHandshake, faClock, faStar,
+  faMapMarkerAlt, faMobileAlt, faGlobe, faPaperPlane,
+  faChevronRight, faChevronLeft, faChevronDown, faChevronUp,
+  faExternalLinkAlt, faDownload, faMagnifyingGlass,
+  faBriefcase, faIdCard, faAddressCard
+);
+
+export interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className = '' } = Astro.props;
+
+const iconMap: Record<string, any> = {
+  'phone': faPhone,
+  'envelope': faEnvelope,
+  'email': faEnvelope,
+  'location': faLocationDot,
+  'location-dot': faLocationDot,
+  'building': faBuilding,
+  'company': faBuilding,
+  'check': faCheck,
+  'check-circle': faCheckCircle,
+  'arrow-right': faArrowRight,
+  'arrow-left': faArrowLeft,
+  'bars': faBars,
+  'menu': faBars,
+  'xmark': faXmark,
+  'close': faXmark,
+  'times': faXmark,
+  'info': faCircleInfo,
+  'info-circle': faCircleInfo,
+  'home': faHome,
+  'user': faUser,
+  'users': faUsers,
+  'industry': faIndustry,
+  'tools': faTools,
+  'fire': faFire,
+  'cog': faCog,
+  'settings': faCog,
+  'award': faAward,
+  'certificate': faCertificate,
+  'shield': faShieldHalved,
+  'shield-alt': faShieldHalved,
+  'handshake': faHandshake,
+  'clock': faClock,
+  'star': faStar,
+  'map-marker': faMapMarkerAlt,
+  'mobile': faMobileAlt,
+  'globe': faGlobe,
+  'paper-plane': faPaperPlane,
+  'send': faPaperPlane,
+  'chevron-right': faChevronRight,
+  'chevron-left': faChevronLeft,
+  'chevron-down': faChevronDown,
+  'chevron-up': faChevronUp,
+  'external-link': faExternalLinkAlt,
+  'download': faDownload,
+  'search': faMagnifyingGlass,
+  'magnifying-glass': faMagnifyingGlass
+};
+
+const selectedIcon = iconMap[name] || faCheck;
+const iconResult = icon(selectedIcon);
+const iconHtml = iconResult ? iconResult.html : '';
+---
+
+<Fragment set:html={iconHtml} class={`inline-block ${className}`} />

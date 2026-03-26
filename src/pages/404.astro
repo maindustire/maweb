@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+const pageTitle = 'Seite nicht gefunden | MA Industrieservice';
+const pageDescription = 'Die angeforderte Seite wurde nicht gefunden. Kehren Sie zur Startseite zurück oder kontaktieren Sie uns.';
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <Header />
+  
+  <main id="main-content" class="flex min-h-[60vh] items-center justify-center bg-gray-50">
+    <div class="mx-auto max-w-7xl px-4 py-24 text-center sm:px-6 lg:px-8">
+      <p class="text-6xl font-bold text-accent">404</p>
+      <h1 class="mt-4 text-3xl font-bold tracking-tight text-primary sm:text-5xl">Seite nicht gefunden</h1>
+      <p class="mx-auto mt-4 max-w-lg text-lg text-gray-600">
+        Die von Ihnen gesuchte Seite existiert nicht oder wurde verschoben.
+      </p>
+      <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a 
+          href="/"
+          class="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-8 py-4 text-base font-semibold text-primary transition-all hover:bg-accent/90"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+          </svg>
+          <span>Zurück zur Startseite</span>
+        </a>
+        
+        <a 
+          href="/kontakt/"
+          class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-primary px-8 py-4 text-base font-semibold text-primary transition-all hover:bg-primary hover:text-white"
+        >
+          <span>Kontakt aufnehmen</span>
+        </a>
+      </div>
+    </div>
+  </main>
+  
+  <Footer />
+</Layout>

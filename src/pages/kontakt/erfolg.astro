@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CookieBanner from '../../components/CookieBanner.astro';
+import '../../styles/global.css';
+
+const pageTitle = 'Vielen Dank für Ihre Anfrage | MA Industrieservice';
+const pageDescription = 'Ihre Kontaktanfrage wurde erfolgreich übermittelt. Wir werden uns schnellstmöglich bei Ihnen melden.';
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <Header />
+  
+  <main id="main-content" class="flex min-h-[60vh] items-center justify-center bg-gray-50">
+    <div class="mx-auto max-w-2xl px-4 py-24 text-center sm:px-6 lg:px-8">
+      <!-- Success Icon -->
+      <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-green-100">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-green-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+        </svg>
+      </div>
+      
+      <h1 class="mt-8 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+        Vielen Dank für Ihre Anfrage!
+      </h1>
+      
+      <p class="mx-auto mt-4 max-w-lg text-lg text-gray-600">
+        Ihre Nachricht wurde erfolgreich übermittelt. Wir werden Ihre Anfrage schnellstmöglich bearbeiten und uns innerhalb von 24 Stunden bei Ihnen melden.
+      </p>
+      
+      <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a 
+          href="/"
+          class="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-8 py-4 text-base font-semibold text-primary transition-all hover:bg-accent/90"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+          </svg>
+          <span>Zurück zur Startseite</span>
+        </a>
+        
+        <a 
+          href="/leistungen/"
+          class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-primary px-8 py-4 text-base font-semibold text-primary transition-all hover:bg-primary hover:text-white"
+        >
+          <span>Unsere Leistungen</span>
+        </a>
+      </div>
+      
+      <!-- Contact Info Box -->
+      <div class="mt-12 rounded-xl bg-white p-6 shadow-sm">
+        <p class="text-sm font-medium text-gray-500">Bei dringenden Anliegen erreichen Sie uns auch direkt:</p>
+        <div class="mt-4 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href="tel:+4923276897821" class="flex items-center gap-2 text-primary hover:text-accent transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+            </svg>
+            <span class="font-semibold">02327 68 978 21</span>
+          </a>
+          
+          <span class="hidden text-gray-300 sm:inline" aria-hidden="true">|</span>
+          
+          <a href="mailto:ma-industrieservice@outlook.com" class="flex items-center gap-2 text-primary hover:text-accent transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+              <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+            </svg>
+            <span class="font-semibold">ma-industrieservice@outlook.com</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <Footer />
+  <CookieBanner />
+</Layout>

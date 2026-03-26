@@ -1,0 +1,105 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+}
+
+const { 
+  title, 
+  description,
+  ogImage = '/images/og-default.jpg'
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://ma-industrieservice.de');
+---
+
+<!DOCTYPE html>
+<html lang="de-DE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- Preconnect to critical domains -->
+    <link rel="preconnect" href="https://api.web3forms.com" />
+    
+    <!-- Favicon & PWA -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    
+    <!-- SEO Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    
+    <!-- Robots -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content="MA Industrieservice" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={ogImage} />
+    
+    <!-- Additional Meta Tags -->
+    <meta name="theme-color" content="#2b2a28" />
+    <meta name="msapplication-TileColor" content="#2b2a28" />
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "MA Industrieservice",
+      "description": "Personaldienstleistungen und Arbeitnehmerüberlassung für Industrieprojekte",
+      "url": "https://ma-industrieservice.de",
+      "telephone": "+4923276897821",
+      "email": "ma-industrieservice@outlook.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Langenbach 11",
+        "addressLocality": "Bochum",
+        "postalCode": "44866",
+        "addressCountry": "DE"
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "Mahir Aktas"
+      },
+      "vatID": "DE361777996"
+    }
+    </script>
+    
+    <!-- Cookie Consent Management (Local) -->
+    <script is:inline>
+      // Check for existing consent before loading anything
+      const consent = localStorage.getItem('cookie-consent');
+      if (consent === 'all') {
+        document.documentElement.dataset.consent = 'all';
+      } else if (consent === 'essential') {
+        document.documentElement.dataset.consent = 'essential';
+      } else {
+        document.documentElement.dataset.consent = 'pending';
+      }
+    </script>
+  </head>
+  
+  <body class="bg-light text-primary antialiased">
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+    
+    <slot />
+  </body>
+</html>

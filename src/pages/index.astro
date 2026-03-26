@@ -1,0 +1,317 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import '../styles/global.css';
+
+const pageTitle = 'MA Industrieservice | Personaldienstleistungen & Arbeitnehmerüberlassung';
+const pageDescription = 'Ihr zuverlässiger Industriepartner aus dem Ruhrgebiet. Fullservice-Unternehmen für Personaldienstleistungen, Arbeitnehmerüberlassung und industrielle Projekte. Regional, national & international.';
+
+const services = [
+  {
+    title: 'Rohrleitungsbau',
+    description: 'Fachkundige Fachkräfte für den Bau und die Montage von Rohrleitungen in allen Industriebereichen.',
+    image: '/leistung1.jpg',
+  },
+  {
+    title: 'Anlagenbau',
+    description: 'Erfahrene Monteure und Techniker für die Errichtung und Inbetriebnahme komplexer Industrieanlagen.',
+    image: '/leistung2.jpg',
+  },
+  {
+    title: 'Behälterbau',
+    description: 'Qualifizierte Schweisser und Bauarbeiter für den Bau von Druckbehältern und Silos.',
+    image: '/leistung3.jpg',
+  },
+  {
+    title: 'Tankbau',
+    description: 'Spezialisiertes Personal für den Bau und die Wartung von Lagertanks aller Art.',
+    image: '/leistung4.jpg',
+  },
+  {
+    title: 'Kesselbau',
+    description: 'Fachkräfte für die Montage und Instandhaltung industrieller Kesselanlagen.',
+    image: '/leistung5.jpg',
+  },
+  {
+    title: 'Schweißtechnik',
+    description: 'Zertifizierte Schweißer für alle gängigen Schweißverfahren nach internationalen Standards.',
+    image: '/leistung6.jpg',
+  },
+];
+
+const benefits = [
+  {
+    title: 'Aus dem Ruhrgebiet',
+    description: 'Als lokales Unternehmen aus Bochum kennen wir die industrielle Landschaft der Region und sind schnell vor Ort.',
+    icon: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z',
+  },
+  {
+    title: 'Langjährige Erfahrung',
+    description: 'Jahrelange Expertise in der Arbeitnehmerüberlassung für die Industrie. Wir wissen, worauf es ankommt.',
+    icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
+  },
+  {
+    title: 'Maximale Flexibilität',
+    description: 'Von kurzfristigen Engpässen bis zu langfristigen Projekten – wir stellen das passende Personal flexibel bereit.',
+    icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15',
+  },
+  {
+    title: 'Qualitätsanspruch',
+    description: 'Sorgfältige Auswahl und Qualifizierung unserer Mitarbeiter für höchste Standards in Ihren Projekten.',
+    icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
+  },
+];
+
+import Icon from '../components/Icon.astro';
+
+const certificates = [
+  { name: 'ISO 9001', text: 'ISO 9001 Zertifiziert' },
+  { name: 'SCC', text: 'SCC Zertifiziert' },
+  { name: 'SCP', text: 'SCP Zertifiziert' },
+  { name: 'TÜV', text: 'TÜV Geprüft' },
+];
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <Header />
+  
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-primary" aria-labelledby="hero-title">
+      <div class="absolute inset-0">
+        <img 
+          src="/hero.jpg" 
+          alt="" 
+          class="h-full w-full object-cover opacity-30"
+          width="1920"
+          height="1080"
+          loading="eager"
+          fetchpriority="high"
+          onerror="this.style.display='none'"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/95 to-primary/80" aria-hidden="true"></div>
+      </div>
+      
+      <div class="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-40">
+        <div class="max-w-2xl animate-fade-in">
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full bg-accent/10 px-4 py-2">
+            <span class="h-2 w-2 rounded-full bg-accent"></span>
+            <span class="text-sm font-medium text-accent">Ihr Partner aus dem Ruhrgebiet</span>
+          </div>
+          
+          <h1 id="hero-title" class="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Zuverlässige <span class="text-accent">Industriepartner</span> für Ihre Projekte
+          </h1>
+          
+          <p class="mt-6 text-lg leading-8 text-gray-300 sm:text-xl">
+            Personaldienstleistungen und Arbeitnehmerüberlassung auf höchstem Niveau. 
+            Von Rohrleitungsbau bis Schweißtechnik – wir stellen die Fachkräfte, die Ihr Projekt braucht.
+          </p>
+          
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+            <a 
+              href="/kontakt/"
+              class="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-8 py-4 text-base font-semibold text-primary transition-all hover:bg-accent/90 hover:shadow-lg hover:shadow-accent/20"
+              aria-label="Kontaktieren Sie uns für ein Angebot"
+            >
+              <span>Jetzt Angebot anfordern</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+            </a>
+            
+            <a 
+              href="/leistungen/"
+              class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-gray-600 px-8 py-4 text-base font-semibold text-white transition-all hover:border-white hover:bg-white/5"
+              aria-label="Mehr über unsere Leistungen erfahren"
+            >
+              <span>Leistungen entdecken</span>
+            </a>
+          </div>
+          
+          <!-- Quick Contact Info -->
+          <div class="mt-12 flex flex-wrap items-center gap-6 border-t border-gray-700 pt-8">
+            <a href="tel:+4923276897821" class="flex items-center gap-2 text-gray-300 transition-colors hover:text-accent">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+              </svg>
+              <span class="font-medium">02327 68 978 21</span>
+            </a>
+            
+            <a href="mailto:ma-industrieservice@outlook.com" class="flex items-center gap-2 text-gray-300 transition-colors hover:text-accent">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+              </svg>
+              <span class="font-medium">ma-industrieservice@outlook.com</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="py-24" aria-labelledby="services-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="text-sm font-semibold uppercase tracking-wider text-accent">Unsere Expertise</span>
+          <h2 id="services-title" class="mt-2 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+            Leistungen für Ihre Industrieprojekte
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
+            Von der Planung bis zur Ausführung – wir stellen qualifiziertes Fachpersonal für alle Bereiche des Industriebaus.
+          </p>
+        </div>
+        
+        <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((service) => (
+            <article class="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg">
+              <div class="aspect-video overflow-hidden">
+                <img 
+                  src={service.image}
+                  alt={service.title}
+                  class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                  width="400"
+                  height="225"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+              <div class="p-6">
+                <h3 class="text-xl font-semibold text-primary">{service.title}</h3>
+                <p class="mt-2 text-gray-600">{service.description}</p>
+                
+                <a 
+                  href="/leistungen/"
+                  class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-primary"
+                  aria-label={`Mehr erfahren über ${service.title}`}
+                >
+                  <span>Mehr erfahren</span>
+                  <Icon name="arrow-right" class="transition-transform group-hover:translate-x-1" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+        
+        <div class="mt-12 text-center">
+          <a 
+            href="/leistungen/"
+            class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-8 py-4 text-base font-semibold text-white transition-all hover:bg-primary/90"
+          >
+            <span>Alle Leistungen ansehen</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="bg-gray-50 py-24" aria-labelledby="why-us-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-16 lg:grid-cols-2 lg:items-center">
+          <!-- Image Side -->
+          <div class="relative">
+            <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-gray-200">
+              <img 
+                src="/warumwir.jpg"
+                alt="Team von MA Industrieservice bei der Arbeit an einem Industrieprojekt"
+                class="h-full w-full object-cover"
+                width="800"
+                height="600"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            
+            <!-- Stats Card -->
+            <div class="absolute -bottom-6 -right-6 rounded-xl bg-accent p-6 shadow-xl sm:right-6">
+              <div class="text-center">
+                <div class="text-3xl font-bold text-primary">100%</div>
+                <div class="text-sm font-medium text-primary/80">Zuverlässigkeit</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Content Side -->
+          <div>
+            <span class="text-sm font-semibold uppercase tracking-wider text-accent">Warum MA Industrieservice?</span>
+            <h2 id="why-us-title" class="mt-2 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+              Ihr Partner mit Leidenschaft für Qualität
+            </h2>
+            <p class="mt-4 text-lg text-gray-600">
+              Als Einzelunternehmen aus dem Herzen des Ruhrgebiets bieten wir Ihnen nicht nur Fachkräfte, 
+              sondern eine echte Partnerschaft. Wir verstehen die Anforderungen der Industrie und liefern passgenaue Lösungen.
+            </p>
+            
+            <div class="mt-10 space-y-8">
+              {benefits.map((benefit) => (
+                <div class="flex gap-4">
+                  <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={benefit.icon} />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-semibold text-primary">{benefit.title}</h3>
+                    <p class="mt-1 text-gray-600">{benefit.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="relative overflow-hidden bg-primary py-20" aria-labelledby="cta-title">
+      <div class="absolute inset-0 opacity-10" aria-hidden="true">
+        <div class="absolute -right-20 -top-20 h-96 w-96 rounded-full bg-accent blur-3xl"></div>
+        <div class="absolute -bottom-20 -left-20 h-96 w-96 rounded-full bg-accent blur-3xl"></div>
+      </div>
+      
+      <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <h2 id="cta-title" class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Bereit für Ihr nächstes Projekt?
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-300">
+          Lassen Sie uns gemeinsam besprechen, wie wir Ihr Projekt mit qualifiziertem Fachpersonal unterstützen können. 
+          Kontaktieren Sie uns für ein unverbindliches Angebot.
+        </p>
+        
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a 
+            href="/kontakt/"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-8 py-4 text-base font-semibold text-primary transition-all hover:bg-accent/90 hover:shadow-lg sm:w-auto"
+            aria-label="Kontaktieren Sie uns jetzt"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+            </svg>
+            <span>Kostenloses Angebot anfordern</span>
+          </a>
+          
+          <a 
+            href="tel:+4923276897821"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-lg border-2 border-white/20 px-8 py-4 text-base font-semibold text-white transition-all hover:border-white hover:bg-white/5 sm:w-auto"
+            aria-label="Rufen Sie uns direkt an"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+            </svg>
+            <span>02327 68 978 21</span>
+          </a>
+        </div>
+        
+        <p class="mt-6 text-sm text-gray-400">
+          Oder senden Sie eine E-Mail an <a href="mailto:ma-industrieservice@outlook.com" class="text-accent hover:underline">ma-industrieservice@outlook.com</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+  <CookieBanner />
+</Layout>

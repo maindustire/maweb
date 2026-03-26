@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://ma-industrieservice.de/sitemap.xml
+
+# Disallow admin/preview paths (if any)
+Disallow: /preview/
+Disallow: /admin/
